@@ -1,0 +1,44 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: ai-shopping-guide
+  datasource:
+    url: jdbc:h2:file:C:/Users/zjx26/Desktop/jl/ai-shopping-guide/data/shopping;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+# DeepSeek（LLM 生成推荐卡片）
+deepseek:
+  api-key: ${DEEPSEEK_API_KEY:}
+  api-url: https://api.deepseek.com/v1/chat/completions
+  model: deepseek-chat
+
+# 召回参数
+recall:
+  param-top-k: 20
+  semantic-top-k: 20
+  hot-top-k: 20
+  rrf-k: 60
+  final-top-k: 5
+
+# 评测
+eval:
+  auto-seed: true   # 启动时自动 seed 20 条商品数据
+
+app:
+  data-dir: C:/Users/zjx26/Desktop/jl/ai-shopping-guide/data
+
+logging:
+  level:
+    com.example.shopping: INFO
